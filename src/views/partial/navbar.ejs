@@ -1,21 +1,21 @@
 <nav>
-    <h1>LOGO</h1>
+    <h1>SUNSTA</h1>
     <div class="nav-btn">
         <a href="">Home</a>
         <a href="">About</a>
         <a href="/posts/create">create</a>
-       <% if(user){ %>
-         <a href="/users/profile/<%= user._id %>">
-            <img  src=<%= user.profile %> alt="profile">
-         </a>
-        <% } %>
-        <div class="login-btn">
-            <% if (user) { %>
-                <a href="/users/logout">logout</a>
-                
-           <% }else { %>
-                <a href="/users/login">login</a>
+        <% if(user){ %>
+            <a href="/users/profile/<%= user._id %>">
+                <img src=<%=user.profile %> alt="profile">
+            </a>
             <% } %>
-        </div>
-    </div> 
+                <div class="login-btn">
+                    <% if (user) { %>
+                        <a href="/users/logout">logout</a>
+
+                        <% }else { %>
+                            <a href="/users/login">login</a>
+                            <% } %>
+                </div>
+    </div>
 </nav>

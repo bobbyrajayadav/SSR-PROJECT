@@ -9,6 +9,6 @@ process.env.PORT
 
 
 app.listen(PORT, () => {
-    console.log("server is running on port no :" + PORT);
+    console.log("server is running on port no : http://localhost:" + PORT);
     connect()
 })

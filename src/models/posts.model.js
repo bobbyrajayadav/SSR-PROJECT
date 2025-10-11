@@ -2,26 +2,26 @@ const mongoose = require("mongoose")
 
 
 const postSchema = mongoose.Schema({
-  author : {
-        type : mongoose.Schema.Types.ObjectId,
-        ref : "User"
+    author: {
+        type: mongoose.Schema.Types.ObjectId, // uthor field ek ObjectId store karegi, jo kisi User document ke _id ko refer karegi.”
+        ref: "User" // 
     },
-   title : {
-    type : String,
-    required : true,
-   },
-   image : {
-     type : String,
-     required : true
-   },
-   content : {
-    type : String,
-     required : true
+    title: {
+        type: String,
+        required: true,
+    },
+    image: {
+        type: String,
+        required: true
+    },
+    content: {
+        type: String,
+        required: true
 
-   },
-   tags : {
-    type : String
-   }
+    },
+    tags: {
+        type: String
+    }
 })
 
 
