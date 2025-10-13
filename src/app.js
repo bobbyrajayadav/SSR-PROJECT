@@ -4,6 +4,8 @@ const authRouter = require("../src/routes/auth.router")
 const postRouter = require("../src/routes/post.router")
     // const aboutRouter = require("../src/routes/about.router")
 
+const aboutRouter = require("./routes/about.router"); // require about router 
+
 
 var session = require('express-session')
 const path = require("path")
@@ -50,11 +52,23 @@ app.use(express.static(path.join(__dirname, "../public/css")))
 // });
 
 
+
+// Make user variable available in all EJS templates
+app.use((req, res, next) => {
+    res.locals.user = req.session.user || null;
+    next();
+});
+
+
+
 // base url
 app.use("/", authRouter)
 app.use("/users", userRouter)
 app.use("/posts", postRouter)
-    // app.use("/about", aboutRouter)
+
+app.use("/about", aboutRouter); // ✅ this is your about route
+
+// app.use("/about", aboutRouter)
 
 
 
